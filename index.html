@@ -932,6 +932,9 @@
                 max-width: 100%;
                 gap: 6px;
             }
+            .cassette-spine {
+                background-size: 100% 1690.91%;
+            }
             .brand-sigla,
             .beat-center-title {
                 font-size: 0.54rem;
@@ -991,23 +994,32 @@
             z-index: 1;
         }
 
-        /* TEXTURE CONTINUA DELLA PILA: una sola immagine per tutte le 16 cassette.
-           L'immagine viene stesa sull'intera pila, non ripetuta su ogni singola cassetta. */
-        .tape-stack {
-            isolation: isolate;
-        }
-        .tape-stack::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url("cassette-texture.png") center center / 100% 100% no-repeat;
-            z-index: 0;
-            pointer-events: none;
-            border-radius: 4px;
-        }
+        /* TEXTURE DELLE CASSETTE: la stessa immagine viene suddivisa
+           in 15 fasce indipendenti, una agganciata a ciascuna cassetta.
+           Così la texture segue la cassetta quando viene estratta. */
         .tape-row {
             z-index: 1;
         }
+        .cassette-spine {
+            background-image: url("cassette-texture.png");
+            background-repeat: no-repeat;
+            background-size: 100% 1659.09%;
+        }
+        .tape-row:nth-child(1)  .cassette-spine { background-position: center 0%; }
+        .tape-row:nth-child(2)  .cassette-spine { background-position: center 7.142857%; }
+        .tape-row:nth-child(3)  .cassette-spine { background-position: center 14.285714%; }
+        .tape-row:nth-child(4)  .cassette-spine { background-position: center 21.428571%; }
+        .tape-row:nth-child(5)  .cassette-spine { background-position: center 28.571429%; }
+        .tape-row:nth-child(6)  .cassette-spine { background-position: center 35.714286%; }
+        .tape-row:nth-child(7)  .cassette-spine { background-position: center 42.857143%; }
+        .tape-row:nth-child(8)  .cassette-spine { background-position: center 50%; }
+        .tape-row:nth-child(9)  .cassette-spine { background-position: center 57.142857%; }
+        .tape-row:nth-child(10) .cassette-spine { background-position: center 64.285714%; }
+        .tape-row:nth-child(11) .cassette-spine { background-position: center 71.428571%; }
+        .tape-row:nth-child(12) .cassette-spine { background-position: center 78.571429%; }
+        .tape-row:nth-child(13) .cassette-spine { background-position: center 85.714286%; }
+        .tape-row:nth-child(14) .cassette-spine { background-position: center 92.857143%; }
+        .tape-row:nth-child(15) .cassette-spine { background-position: center 100%; }
 
         /* SOTTILE SEPARAZIONE TRA LE CASSETTE: la texture resta continua sotto.
            La fessura scura crea profondità senza modificare dimensioni o interazioni. */
@@ -1024,7 +1036,6 @@
             z-index: 10;
         }
 
-        .cassette-spine,
         .spine-inner {
             background: transparent !important;
         }

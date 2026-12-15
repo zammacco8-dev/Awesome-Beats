@@ -567,9 +567,12 @@
             gap: 7px;
             padding: 18px 12px 12px;
             color: #242018;
-            background:
-                repeating-linear-gradient(0deg, rgba(90,70,30,.025) 0 1px, transparent 1px 4px),
-                linear-gradient(145deg, #fff5c9, #e9d99d);
+            background-color: var(--postit-color, #f3df83);
+            background-image:
+                repeating-linear-gradient(0deg, rgba(90,70,30,.035) 0 1px, transparent 1px 4px),
+                linear-gradient(145deg,
+                    color-mix(in srgb, var(--postit-color, #f3df83), white 24%),
+                    color-mix(in srgb, var(--postit-color, #f3df83), black 12%));
             box-shadow: 2px 7px 12px rgba(0,0,0,.58), inset 0 0 18px rgba(120,90,35,.12);
             backface-visibility: hidden;
             transform: rotate(-2deg);
@@ -577,7 +580,7 @@
             font-family: 'Caveat', cursive;
             text-align: center;
         }
-        .note-back { transform: rotateY(180deg) rotate(2deg); background: linear-gradient(145deg,#f6efdb,#d9cfb4); }
+        .note-back { transform: rotateY(180deg) rotate(2deg); }
         .note-pin {
             position: absolute;
             z-index: 3;
@@ -1354,6 +1357,35 @@ Basement Instagram: la_tana_di_zedjay</div>
     </footer>
 
     <script>
+
+        /*
+         * COLORE DEL POST-IT — MODIFICA SOLO QUESTA RIGA.
+         * Puoi scrivere: giallo, verde, viola, rosa, azzurro, blu,
+         * arancione, rosso, turchese, lilla, nero, bianco
+         * oppure un codice HEX, per esempio "#ff8800".
+         * Il colore viene applicato automaticamente sia davanti che dietro.
+         */
+        const POSTIT_COLOR = "giallo";
+
+        const POSTIT_COLORS = {
+            giallo: "#f3df83",
+            verde: "#9bcf9b",
+            viola: "#b9a0dc",
+            rosa: "#f2a9c2",
+            azzurro: "#9ed8ed",
+            blu: "#477bd1",
+            arancione: "#f2ad72",
+            rosso: "#dc7777",
+            turchese: "#72cfc3",
+            lilla: "#d1b4e8",
+            nero: "#55545a",
+            bianco: "#f2f0e9"
+        };
+
+        const postitColor = POSTIT_COLORS[POSTIT_COLOR.toLowerCase()] || POSTIT_COLOR;
+        if (window.CSS && CSS.supports("color", postitColor)) {
+            document.documentElement.style.setProperty("--postit-color", postitColor);
+        }
 
         /*
          * MODIFICA QUI I TESTI DELLE CASSETTE.

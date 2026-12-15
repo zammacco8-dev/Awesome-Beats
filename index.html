@@ -968,22 +968,24 @@
             }
         }
 
-        /* IMMAGINE WALKMAN PERSONALIZZABILE: sostituisci walkman.png.
-           L'immagine si fonde con lo sfondo al 70% di opacità. */
-        .walkman-stage {
-            isolation: isolate;
-        }
-        .walkman-stage::before {
-            content: "";
+        /* TEXTURE DEL CORPO DEL WALKMAN: sostituisci walkman-texture.png.
+           La texture si fonde soltanto con il corpo, al 70% di opacità. */
+        .walkman-body::before {
+            content: '';
             position: absolute;
             inset: 0;
-            z-index: 10;
-            background: url("walkman.png") center center / contain no-repeat;
+            background: url("walkman-texture.png") center center / cover no-repeat;
             opacity: 0.7;
+            mix-blend-mode: overlay;
             pointer-events: none;
+            z-index: 0;
         }
-        .walkman-stage > * {
-            visibility: hidden;
+        .wm-top,
+        .wm-tape-window,
+        .wm-bottom,
+        .wm-base-cap {
+            position: relative;
+            z-index: 1;
         }
 
         /* TEXTURE UNICA DELLE CASSETTE: immagine orizzontale sotto ai testi.
@@ -1086,14 +1088,9 @@
                 <div class="note-inner">
                     <section class="note-face note-front">
                         <strong>Awesome Beats Vol.1</strong>
-                        <small>informazioni</small>
-                        <button type="button" class="note-action" id="openReadmeBtn">LEGGIMI</button>
                     </section>
                     <section class="note-face note-back">
-                        <strong>Artist Press Kit</strong>
-                        <small>PDF protetto da password</small>
-                        <button type="button" class="note-action" id="pressKitBtn"
-                                data-drive-url="https://drive.google.com/file/d/1H7G5lVRTfNyJe7aKGzOnNQyRagqrMD8W/view?usp=drive_link">DOWNLOAD</button>
+                        <button type="button" class="note-action" id="openReadmeBtn">LEGGIMI</button>
                     </section>
                 </div>
             </div>
@@ -1527,32 +1524,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     flipNote();
-                }
-            });
-        }
-
-        /* PULSANTE ZEDJAY PRESS KIT SU DRIVE CON PASSWORD A 4 CIFRE (9876) */
-        const PRESS_KIT_PIN = '9876';
-        const pressKitBtn = document.getElementById('pressKitBtn');
-
-        if (pressKitBtn) {
-            pressKitBtn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const enteredPin = window.prompt('Inserisci la password a 4 cifre per aprire ZEDJAY PRESS KIT:');
-                if (enteredPin === null) return;
-
-                if (enteredPin.trim() === PRESS_KIT_PIN) {
-                    const driveUrl = (pressKitBtn.getAttribute('data-drive-url') || '').trim();
-                    if (driveUrl && /^https:\/\//i.test(driveUrl) && !driveUrl.includes('INSERISCI_ID_CARTELLA_DRIVE')) {
-                        const newWin = window.open(driveUrl, '_blank', 'noopener,noreferrer');
-                        if (!newWin) {
-                            window.location.assign(driveUrl);
-                        }
-                    } else {
-                        window.alert('Inserisci il tuo link Google Drive reale in data-drive-url del pulsante PRESS KIT.');
-                    }
-                } else {
-                    window.alert('Password errata.');
                 }
             });
         }

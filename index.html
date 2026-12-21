@@ -1191,48 +1191,50 @@
         .share-actions {
             width: 100%;
             display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .share-actions-row {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            padding: 4px 0;
         }
 
         .share-action-btn {
-            width: 100%;
             background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            color: #fff;
-            padding: 10px 12px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.70rem;
-            font-weight: 700;
-            letter-spacing: 0.9px;
-            text-transform: uppercase;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            color: #ffffff;
+            padding: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+            opacity: 0.86;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            -webkit-appearance: none;
+            appearance: none;
         }
-        .share-action-btn:hover:not(:disabled) {
-            background: #ffffff;
-            color: #050505;
-            border-color: #ffffff;
+        .share-action-btn:hover:not(:disabled),
+        .share-action-btn:focus-visible {
+            opacity: 1;
+            transform: scale(1.12);
+            background: transparent;
+            border: none;
+            color: #ffffff;
         }
         .share-action-btn:disabled {
-            opacity: 0.45;
-            cursor: wait;
+            opacity: 0.32;
+            cursor: default;
+            transform: none;
         }
-
-        .share-action-btn.is-primary {
-            border-color: #e5b812;
-            color: #e5b812;
-        }
-        .share-action-btn.is-primary:hover:not(:disabled) {
-            background: #e5b812;
-            color: #050505;
+        .share-action-btn svg {
+            width: 22px;
+            height: 22px;
+            display: block;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .share-status-text {
@@ -1513,12 +1515,26 @@ Basement Instagram: la_tana_di_zedjay</div>
 
             <div class="share-track-info" id="shareTrackInfo">—</div>
 
-            <div class="share-actions">
-                <button type="button" class="share-action-btn is-primary" id="exportStoryClipBtn">Registra clip 15s (Walkman + audio)</button>
-                <div class="share-actions-row">
-                    <button type="button" class="share-action-btn" id="downloadStoryClipBtn" disabled>Download</button>
-                    <button type="button" class="share-action-btn" id="copyBeatLinkBtn">Copia link</button>
-                </div>
+            <div class="share-actions" role="group" aria-label="Azioni esportazione">
+                <button type="button" class="share-action-btn" id="exportStoryClipBtn" aria-label="Registra clip 15s" title="Registra clip 15s">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8"/>
+                        <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>
+                    </svg>
+                </button>
+                <button type="button" class="share-action-btn" id="downloadStoryClipBtn" aria-label="Download clip" title="Download clip" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 4v11"/>
+                        <path d="m7.5 10.5 4.5 4.5 4.5-4.5"/>
+                        <path d="M4.5 19.5h15"/>
+                    </svg>
+                </button>
+                <button type="button" class="share-action-btn" id="copyBeatLinkBtn" aria-label="Copia link" title="Copia link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l2.42-2.42a5 5 0 0 0-7.07-7.07L11.2 5.74"/>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-2.42 2.42a5 5 0 0 0 7.07 7.07l1.69-1.69"/>
+                    </svg>
+                </button>
             </div>
 
             <div class="share-status-text" id="shareStatusText"></div>

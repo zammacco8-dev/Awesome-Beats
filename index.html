@@ -1956,6 +1956,25 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.drawImage(img, dx, dy, dw, dh);
         }
 
+        function drawImageCoverRect(ctx, img, x, y, w, h) {
+            if (!img || !img.width || !img.height) return;
+            const imgRatio = img.width / img.height;
+            const boxRatio = w / h;
+            let sw, sh, sx, sy;
+            if (imgRatio > boxRatio) {
+                sh = img.height;
+                sw = sh * boxRatio;
+                sx = (img.width - sw) / 2;
+                sy = 0;
+            } else {
+                sw = img.width;
+                sh = sw / boxRatio;
+                sx = 0;
+                sy = (img.height - sh) / 2;
+            }
+            ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        }
+
         function roundRectPath(ctx, x, y, w, h, r) {
             ctx.beginPath();
             ctx.moveTo(x + r, y);
@@ -2155,12 +2174,12 @@ Basement Instagram: la_tana_di_zedjay</div>
             roundRectPath(ctx, bx, by, bw, bh, 6);
             ctx.clip();
 
-            // Texture identica al CSS (.walkman-body::before opacity:0.7, mix-blend-mode:overlay)
+            // Texture identica al CSS (.walkman-body::before background-size:cover, opacity:0.7, overlay)
             if (storyAssets.texture) {
                 ctx.save();
                 ctx.globalAlpha = 0.7;
                 ctx.globalCompositeOperation = "overlay";
-                ctx.drawImage(storyAssets.texture, bx, by, bw, bh);
+                drawImageCoverRect(ctx, storyAssets.texture, bx, by, bw, bh);
                 ctx.restore();
             }
 
@@ -2418,20 +2437,40 @@ Basement Instagram: la_tana_di_zedjay</div>
             if (e.target === shareModal) closeShareModal();
         });
 
+        function triggerReliableDownload(fileObj, url) {
+            try {
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = fileObj.fileName;
+                a.rel = "noopener";
+                a.style.display = "none";
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => a.remove(), 400);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
         if (downloadStoryClipBtn) {
-            downloadStoryClipBtn.addEventListener("click", () => {
+            downloadStoryClipBtn.addEventListener("click", async () => {
                 if (!lastExportedFile || !lastExportedUrl) {
                     shareStatusText.textContent = "Prima premi 'Registra clip 15s' per generare il video.";
                     return;
                 }
-                const a = document.createElement("a");
-                a.href = lastExportedUrl;
-                a.download = lastExportedFile.fileName;
-                a.rel = "noopener";
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                shareStatusText.textContent = `Download avviato: ${lastExportedFile.fileName}`;
+                const ok = triggerReliableDownload(lastExportedFile, lastExportedUrl);
+                if (ok) {
+                    shareStatusText.textContent = `Download avviato: ${lastExportedFile.fileName} (controlla File / Download).`;
+                }
+                if (navigator.canShare && navigator.canShare({ files: [lastExportedFile.file] })) {
+                    try {
+                        await navigator.share({
+                            files: [lastExportedFile.file],
+                            title: lastExportedFile.fileName
+                        });
+                    } catch (_) {}
+                }
             });
         }
 
@@ -2550,6 +2589,9 @@ Basement Instagram: la_tana_di_zedjay</div>
 
                     const ext = mimeType.includes("mp4") ? "mp4" : "webm";
                     const blob = new Blob(chunks, { type: mimeType || `video/${ext}` });
+                    if (!blob || blob.size === 0) {
+                        throw new Error("Blob vuoto");
+                    }
                     const safeName = activeTrack.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "beat";
                     const fileName = `zedjay-${safeName}-story.${ext}`;
                     const file = new File([blob], fileName, { type: blob.type });
@@ -2557,6 +2599,7 @@ Basement Instagram: la_tana_di_zedjay</div>
                     lastExportedFile = { file, blob, fileName };
                     lastExportedUrl = URL.createObjectURL(blob);
                     if (downloadStoryClipBtn) downloadStoryClipBtn.disabled = false;
+                    triggerReliableDownload(lastExportedFile, lastExportedUrl);
 
                     // Copia anche il link del beat per lo sticker Link su Instagram
                     const beatUrl = buildBeatShareUrl(activeCassette, activeTrackIndex);

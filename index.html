@@ -862,36 +862,131 @@
             -webkit-user-drag: none;
         }
 
-        /* PLAYER ADATTIVO IN ORIZZONTALE, SEMPRE FISSATO SOTTO LA CUSTODIA APERTA */
+        /* PLAYER MINIMALE, BIANCO E TRASPARENTE SOTTO AL WALKMAN */
         .case-audio-bar {
-            width: 100%;
+            width: 200px;
+            max-width: 100%;
             max-height: 0;
+            margin-top: 2px;
             opacity: 0;
             overflow: hidden;
-            background: rgba(14, 15, 18, 0.94);
-            border: 0 solid #3a3e45;
-            border-radius: 5px;
-            padding: 0 10px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.9);
-            transition: max-height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, padding 0.32s ease, border-width 0.32s ease;
+            box-shadow: none;
+            transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.28s ease;
         }
 
         .case-audio-bar.is-visible {
-            max-height: 54px;
+            max-height: 42px;
             opacity: 1;
-            border-width: 1px;
-            padding: 6px 10px;
+        }
+
+        .case-audio-controls {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #fff;
+        }
+
+        .case-audio-btn {
+            width: 25px;
+            height: 28px;
+            flex: 0 0 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            cursor: pointer;
+            opacity: 0.92;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .case-audio-btn:hover,
+        .case-audio-btn:focus-visible {
+            opacity: 1;
+            outline: none;
+            transform: scale(1.08);
+        }
+
+        .case-audio-btn svg {
+            display: block;
+            width: 21px;
+            height: 21px;
+            fill: currentColor;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .case-audio-volume {
+            width: 82px;
+            min-width: 45px;
+            height: 22px;
+            margin: 0;
+            padding: 0;
+            accent-color: #fff;
+            background: transparent;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .case-audio-volume::-webkit-slider-runnable-track {
+            height: 2px;
+            background: rgba(255,255,255,0.72);
+            border: 0;
+        }
+
+        .case-audio-volume::-webkit-slider-thumb {
+            width: 10px;
+            height: 10px;
+            margin-top: -4px;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            -webkit-appearance: none;
+        }
+
+        .case-audio-volume::-moz-range-track {
+            height: 2px;
+            background: rgba(255,255,255,0.72);
+            border: 0;
+        }
+
+        .case-audio-volume::-moz-range-thumb {
+            width: 10px;
+            height: 10px;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
         }
 
         .case-audio-bar audio {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            height: 30px;
-            filter: invert(1) hue-rotate(180deg) contrast(1.2);
+            display: none;
+        }
+
+        @media (max-width: 820px) {
+            .case-audio-bar {
+                width: calc(200px * 0.78);
+                max-width: 100%;
+            }
+            .case-audio-controls { gap: 9px; }
+            .case-audio-volume { width: 70px; }
         }
 
         /* SOCIAL & FOOTER */
@@ -1139,6 +1234,8 @@
                 </div>
             </div>
 
+            <div class="case-audio-bar" id="caseAudioBar" aria-label="Controlli audio"></div>
+
             <div class="top-beat-ticker" id="topBeatTicker" aria-live="polite">
                 <span class="top-beat-marquee" id="topBeatMarquee"></span>
             </div>
@@ -1174,7 +1271,6 @@
                     </div>
                 </div>
 
-                <div class="case-audio-bar" id="caseAudioBar"></div>
             </div>
         </div>
 
@@ -1500,10 +1596,35 @@ Basement Instagram: la_tana_di_zedjay</div>
             scrollToWalkman();
 
             const audioPath = `${cassette.folder}/${track.file}`;
-            caseAudioBar.innerHTML = `<audio controls preload="none"><source src="${audioPath}" type="audio/mpeg"></audio>`;
+            caseAudioBar.innerHTML = `
+                <audio preload="none"><source src="${audioPath}" type="audio/mpeg"></audio>
+                <div class="case-audio-controls">
+                    <button type="button" class="case-audio-btn" data-audio-action="play" aria-label="Play" title="Play">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12 7 4.8Z"/></svg>
+                    </button>
+                    <button type="button" class="case-audio-btn" data-audio-action="pause" aria-label="Pause" title="Pause">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+                    </button>
+                    <input class="case-audio-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+                </div>
+            `;
             caseAudioBar.classList.add("is-visible");
             const audioEl = caseAudioBar.querySelector("audio");
+            const playBtn = caseAudioBar.querySelector('[data-audio-action="play"]');
+            const pauseBtn = caseAudioBar.querySelector('[data-audio-action="pause"]');
+            const volumeSlider = caseAudioBar.querySelector(".case-audio-volume");
             activeAudioEl = audioEl;
+            audioEl.volume = Number(volumeSlider.value);
+
+            playBtn.addEventListener("click", () => {
+                if (activeAudioEl === audioEl) audioEl.play().catch(() => {});
+            });
+            pauseBtn.addEventListener("click", () => {
+                if (activeAudioEl === audioEl) audioEl.pause();
+            });
+            volumeSlider.addEventListener("input", () => {
+                audioEl.volume = Number(volumeSlider.value);
+            });
 
             audioEl.addEventListener("play", () => {
                 walkmanUnit.classList.add("is-playing");

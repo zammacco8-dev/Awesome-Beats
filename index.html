@@ -540,8 +540,7 @@
             pointer-events: auto;
         }
 
-        /* PULSANTE INFO (sostituisce il post-it, senza sfondo, icona bianca "i")
-           Stessa distanza (18px) tra logo ZJ <-> Walkman e icona info <-> logo ZJ */
+        /* PULSANTE INFO (senza sfondo, icona bianca "i") */
         .info-icon-btn {
             margin-top: 18px;
             background: transparent;
@@ -934,28 +933,31 @@
         .social-links a .icon-fill { fill: currentColor; stroke: none; }
         .social-links .mail-icon svg { width: 18px; height: 18px; }
 
-        /* MODAL READ ME */
+        /* =========================================
+           MODAL READ ME (senza contorni/sfondi, sfondo scuro e sfocato)
+           ========================================= */
         .readme-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.84);
-            backdrop-filter: blur(3px);
+            background: rgba(0, 0, 0, 0.90);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             z-index: 100;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px;
         }
         .readme-modal-backdrop.is-open { display: flex; }
         .readme-modal-card {
             width: 100%;
-            max-width: 640px;
-            max-height: 84vh;
-            background: #111316;
-            color: #e6e9ec;
-            border: 2px solid #d5dade;
-            border-radius: 6px;
-            box-shadow: 6px 6px 0px #8d9399, 0 24px 60px rgba(0, 0, 0, 0.95);
+            max-width: 680px;
+            max-height: 88vh;
+            background: transparent;
+            color: #ffffff;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -964,40 +966,47 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 16px;
-            background: #1a1d22;
-            border-bottom: 1px solid #383d45;
+            padding: 8px 0 18px;
+            background: transparent;
+            border-bottom: none;
             font-size: 0.72rem;
             font-weight: 900;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.4px;
             color: #e5b812;
         }
         .readme-modal-close {
-            background: #141619;
-            color: #e6e9ec;
-            border: 1.5px solid #d5dade;
-            border-radius: 4px;
-            padding: 4px 10px;
+            background: transparent;
+            color: #ffffff;
+            border: none;
+            padding: 4px 0;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 0.65rem;
-            font-weight: 900;
-            letter-spacing: 1px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
             cursor: pointer;
+            opacity: 0.85;
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
         .readme-modal-close:hover,
         .readme-modal-close:focus-visible {
-            background: #e5b812;
-            color: #0b0c0e;
+            opacity: 1;
+            transform: translateX(-2px);
             outline: none;
         }
         .readme-modal-body {
-            padding: 18px;
+            padding: 4px 0 18px;
             overflow-y: auto;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 0.72rem;
-            line-height: 1.55;
+            font-size: 0.76rem;
+            line-height: 1.65;
             white-space: pre-wrap;
-            color: #dce1e6;
+            color: #f0f2f4;
+        }
+        .readme-modal-body::-webkit-scrollbar { width: 4px; }
+        .readme-modal-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.28);
+            border-radius: 2px;
         }
 
         .legal-footer {
@@ -1196,7 +1205,7 @@
         <div class="readme-modal-card">
             <div class="readme-modal-header">
                 <span id="readmeModalTitle">READ ME // INFORMAZIONI SUI BEAT</span>
-                <button type="button" class="readme-modal-close" id="closeReadmeBtn">CHIUDI [ESC]</button>
+                <button type="button" class="readme-modal-close" id="closeReadmeBtn">back</button>
             </div>
             <div class="readme-modal-body" id="readmeModalBody">[IT] Tutti i beat ascoltabili in questo player digitale sono opere originali ed esclusive.
 

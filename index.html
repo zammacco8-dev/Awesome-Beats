@@ -887,19 +887,22 @@
         }
 
         .case-audio-controls {
+            position: relative;
             width: 100%;
             min-width: 0;
+            height: 34px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
             color: #fff;
         }
 
         .case-audio-btn {
-            width: 25px;
-            height: 28px;
-            flex: 0 0 25px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 30px;
+            height: 30px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -910,16 +913,25 @@
             border-radius: 0;
             box-shadow: none;
             cursor: pointer;
-            opacity: 0.92;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.94);
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
             -webkit-appearance: none;
             appearance: none;
         }
 
-        .case-audio-btn:hover,
-        .case-audio-btn:focus-visible {
+        .case-audio-btn.is-current {
             opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+
+        .case-audio-btn:focus-visible {
             outline: none;
-            transform: scale(1.08);
+            filter: drop-shadow(0 0 3px rgba(255,255,255,0.65));
         }
 
         .case-audio-btn svg {
@@ -933,49 +945,6 @@
             stroke-linejoin: round;
         }
 
-        .case-audio-volume {
-            width: 82px;
-            min-width: 45px;
-            height: 22px;
-            margin: 0;
-            padding: 0;
-            accent-color: #fff;
-            background: transparent;
-            cursor: pointer;
-            -webkit-appearance: none;
-            appearance: none;
-        }
-
-        .case-audio-volume::-webkit-slider-runnable-track {
-            height: 2px;
-            background: rgba(255,255,255,0.72);
-            border: 0;
-        }
-
-        .case-audio-volume::-webkit-slider-thumb {
-            width: 10px;
-            height: 10px;
-            margin-top: -4px;
-            border: 0;
-            border-radius: 50%;
-            background: #fff;
-            -webkit-appearance: none;
-        }
-
-        .case-audio-volume::-moz-range-track {
-            height: 2px;
-            background: rgba(255,255,255,0.72);
-            border: 0;
-        }
-
-        .case-audio-volume::-moz-range-thumb {
-            width: 10px;
-            height: 10px;
-            border: 0;
-            border-radius: 50%;
-            background: #fff;
-        }
-
         .case-audio-bar audio {
             display: none;
         }
@@ -985,8 +954,6 @@
                 width: calc(200px * 0.78);
                 max-width: 100%;
             }
-            .case-audio-controls { gap: 9px; }
-            .case-audio-volume { width: 70px; }
         }
 
         /* SOCIAL & FOOTER */
@@ -1599,22 +1566,20 @@ Basement Instagram: la_tana_di_zedjay</div>
             caseAudioBar.innerHTML = `
                 <audio preload="none"><source src="${audioPath}" type="audio/mpeg"></audio>
                 <div class="case-audio-controls">
-                    <button type="button" class="case-audio-btn" data-audio-action="play" aria-label="Play" title="Play">
+                    <button type="button" class="case-audio-btn is-current" data-audio-action="play" aria-label="Play" title="Play">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12 7 4.8Z"/></svg>
                     </button>
                     <button type="button" class="case-audio-btn" data-audio-action="pause" aria-label="Pause" title="Pause">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
                     </button>
-                    <input class="case-audio-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
                 </div>
             `;
             caseAudioBar.classList.add("is-visible");
             const audioEl = caseAudioBar.querySelector("audio");
             const playBtn = caseAudioBar.querySelector('[data-audio-action="play"]');
             const pauseBtn = caseAudioBar.querySelector('[data-audio-action="pause"]');
-            const volumeSlider = caseAudioBar.querySelector(".case-audio-volume");
             activeAudioEl = audioEl;
-            audioEl.volume = Number(volumeSlider.value);
+            audioEl.volume = 0.8;
 
             playBtn.addEventListener("click", () => {
                 if (activeAudioEl === audioEl) audioEl.play().catch(() => {});
@@ -1622,18 +1587,22 @@ Basement Instagram: la_tana_di_zedjay</div>
             pauseBtn.addEventListener("click", () => {
                 if (activeAudioEl === audioEl) audioEl.pause();
             });
-            volumeSlider.addEventListener("input", () => {
-                audioEl.volume = Number(volumeSlider.value);
-            });
+            const setAudioButtonState = (isPlaying) => {
+                playBtn.classList.toggle("is-current", !isPlaying);
+                pauseBtn.classList.toggle("is-current", isPlaying);
+            };
 
             audioEl.addEventListener("play", () => {
+                setAudioButtonState(true);
                 walkmanUnit.classList.add("is-playing");
                 topBeatTicker.classList.add("is-active");
             });
             audioEl.addEventListener("pause", () => {
+                setAudioButtonState(false);
                 walkmanUnit.classList.remove("is-playing");
             });
             audioEl.addEventListener("ended", () => {
+                setAudioButtonState(false);
                 walkmanUnit.classList.remove("is-playing");
             });
             audioEl.addEventListener("error", () => {

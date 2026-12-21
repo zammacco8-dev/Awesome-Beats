@@ -519,7 +519,7 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* LOGO ZJ SOTTO AL WALKMAN (distanza di riferimento: 18px) */
+        /* LOGO ZJ SOTTO AL WALKMAN */
         .logo-link {
             display: block;
             width: 200px;
@@ -860,7 +860,9 @@
             -webkit-user-drag: none;
         }
 
-        /* PLAYER MINIMALE, BIANCO E TRASPARENTE SOTTO AL WALKMAN */
+        /* =========================================
+           PLAYER MINIMALE + PULSANTE "share"
+           ========================================= */
         .case-audio-bar {
             width: 200px;
             max-width: 100%;
@@ -892,7 +894,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 14px;
             color: #fff;
+        }
+
+        .case-audio-play-slot {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
         }
 
         .case-audio-btn {
@@ -943,6 +953,32 @@
             stroke-linejoin: round;
         }
 
+        /* Pulsante testuale minimale "share" senza sfondo né icona */
+        .share-text-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: lowercase;
+            color: #ffffff;
+            opacity: 0.82;
+            cursor: pointer;
+            line-height: 1;
+            transition: opacity 0.18s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .share-text-btn:hover,
+        .share-text-btn:focus-visible {
+            opacity: 1;
+            outline: none;
+        }
+
         .case-audio-bar audio {
             display: none;
         }
@@ -954,7 +990,9 @@
             }
         }
 
-        /* SOCIAL & FOOTER */
+        /* =========================================
+           SOCIAL & FOOTER
+           ========================================= */
         .social-links {
             width: min(100%, 430px);
             display: flex;
@@ -994,7 +1032,7 @@
         .social-links .mail-icon svg { width: 18px; height: 18px; }
 
         /* =========================================
-           MODAL READ ME (senza contorni/sfondi, sfondo scuro e sfocato)
+           MODAL READ ME
            ========================================= */
         .readme-modal-backdrop {
             position: fixed;
@@ -1067,6 +1105,142 @@
         .readme-modal-body::-webkit-scrollbar-thumb {
             background: rgba(255, 255, 255, 0.28);
             border-radius: 2px;
+        }
+
+        /* =========================================
+           MODAL SHARE STORY (9:16 WALKMAN + AUDIO 15s)
+           ========================================= */
+        .share-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 110;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .share-modal-backdrop.is-open { display: flex; }
+
+        .share-modal-card {
+            width: 100%;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .share-modal-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            color: #e5b812;
+        }
+
+        .share-modal-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            opacity: 0.85;
+        }
+        .share-modal-close:hover { opacity: 1; }
+
+        .share-preview-frame {
+            width: 240px;
+            aspect-ratio: 9 / 16;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+            background: #050505;
+            position: relative;
+        }
+
+        .share-preview-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .share-track-info {
+            text-align: center;
+            font-size: 0.68rem;
+            letter-spacing: 0.6px;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .share-actions {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .share-actions-row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .share-action-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+            padding: 10px 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.70rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+        .share-action-btn:hover:not(:disabled) {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+        }
+        .share-action-btn:disabled {
+            opacity: 0.45;
+            cursor: wait;
+        }
+
+        .share-action-btn.is-primary {
+            border-color: #e5b812;
+            color: #e5b812;
+        }
+        .share-action-btn.is-primary:hover:not(:disabled) {
+            background: #e5b812;
+            color: #050505;
+        }
+
+        .share-status-text {
+            min-height: 16px;
+            text-align: center;
+            font-size: 0.64rem;
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.4;
         }
 
         .legal-footer {
@@ -1325,6 +1499,32 @@ Basement Instagram: la_tana_di_zedjay</div>
         </div>
     </div>
 
+    <!-- MODALE SHARE STORY 9:16 -->
+    <div class="share-modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+        <div class="share-modal-card">
+            <div class="share-modal-top">
+                <span id="shareModalTitle">INSTAGRAM STORY</span>
+                <button type="button" class="share-modal-close" id="closeShareBtn">back</button>
+            </div>
+
+            <div class="share-preview-frame">
+                <canvas class="share-preview-canvas" id="sharePreviewCanvas" width="1080" height="1920"></canvas>
+            </div>
+
+            <div class="share-track-info" id="shareTrackInfo">—</div>
+
+            <div class="share-actions">
+                <button type="button" class="share-action-btn is-primary" id="exportStoryClipBtn">Registra clip 15s (Walkman + audio)</button>
+                <div class="share-actions-row">
+                    <button type="button" class="share-action-btn" id="downloadStoryClipBtn" disabled>Download</button>
+                    <button type="button" class="share-action-btn" id="copyBeatLinkBtn">Copia link</button>
+                </div>
+            </div>
+
+            <div class="share-status-text" id="shareStatusText"></div>
+        </div>
+    </div>
+
     <footer class="legal-footer">
         &copy; All beats are registered with Soundreef. All rights reserved. Zedjay2026.
     </footer>
@@ -1393,7 +1593,26 @@ Basement Instagram: la_tana_di_zedjay</div>
         const topBeatMarquee = document.getElementById("topBeatMarquee");
 
         let activeCassetteIndex = null;
+        let activeTrackIndex = null;
+        let activeCassette = null;
+        let activeTrack = null;
         let activeAudioEl = null;
+
+        function buildBeatShareUrl(cassette, trackIndex) {
+            const url = new URL(window.location.href);
+            url.search = "";
+            url.hash = "";
+            url.searchParams.set("c", cassette.id);
+            url.searchParams.set("t", String(trackIndex + 1).padStart(2, "0"));
+            return url.toString();
+        }
+
+        function updateBrowserUrl(cassette, trackIndex) {
+            try {
+                const nextUrl = buildBeatShareUrl(cassette, trackIndex);
+                window.history.replaceState(null, "", nextUrl);
+            } catch (_) {}
+        }
 
         CASSETTES.forEach((cassette, index) => {
             const spine = document.createElement("div");
@@ -1428,6 +1647,8 @@ Basement Instagram: la_tana_di_zedjay</div>
                 activeAudioEl.currentTime = 0;
                 activeAudioEl = null;
             }
+            activeTrack = null;
+            activeTrackIndex = null;
             walkmanUnit.classList.remove("is-playing");
             topBeatTicker.classList.remove("is-active");
             topBeatMarquee.textContent = "";
@@ -1457,6 +1678,7 @@ Basement Instagram: la_tana_di_zedjay</div>
 
         function populateCassette(index, cassette) {
             activeCassetteIndex = index;
+            activeCassette = cassette;
             jcardAlbumTitle.textContent = cassette.title;
             caseFrontImg.src = `${cassette.folder}/backgroundfrontcard.png`;
             caseFrontImg.alt = cassette.title;
@@ -1466,13 +1688,14 @@ Basement Instagram: la_tana_di_zedjay</div>
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.className = "jcard-track-btn";
+                btn.setAttribute("data-track-index", tIndex);
                 btn.innerHTML = `
                     <span class="jcard-track-name">${String(tIndex + 1).padStart(2, "0")}. ${track.title}</span>
                     <span class="jcard-track-mark">${track.mark}</span>
                 `;
                 btn.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    selectTrack(cassette, track, btn);
+                    selectTrack(cassette, track, btn, tIndex);
                 });
                 jcardTracklist.appendChild(btn);
             });
@@ -1509,6 +1732,7 @@ Basement Instagram: la_tana_di_zedjay</div>
                 document.querySelectorAll(".vertical-spine").forEach(s => s.classList.remove("is-selected"));
                 openCaseWrapper.classList.remove("is-open");
                 activeCassetteIndex = null;
+                activeCassette = null;
                 return;
             }
 
@@ -1549,8 +1773,14 @@ Basement Instagram: la_tana_di_zedjay</div>
             }
         }
 
-        function selectTrack(cassette, track, btnElement) {
+        function selectTrack(cassette, track, btnElement, trackIndex, opts = {}) {
+            const shouldAutoplay = opts.autoplay !== false;
             stopAudio();
+
+            activeCassette = cassette;
+            activeTrack = track;
+            activeTrackIndex = trackIndex;
+            updateBrowserUrl(cassette, trackIndex);
 
             jcardTracklist.querySelectorAll(".jcard-track-btn").forEach(b => b.classList.remove("is-active"));
             if (btnElement) btnElement.classList.add("is-active");
@@ -1560,24 +1790,28 @@ Basement Instagram: la_tana_di_zedjay</div>
             walkmanDolbyLabel.textContent = cassette.title.toUpperCase();
 
             updateTopMarquee(track.title, track.desc);
-            scrollToWalkman();
+            if (!opts.skipScroll) scrollToWalkman();
 
             const audioPath = `${cassette.folder}/${track.file}`;
             caseAudioBar.innerHTML = `
-                <audio preload="none"><source src="${audioPath}" type="audio/mpeg"></audio>
+                <audio preload="metadata"><source src="${audioPath}" type="audio/mpeg"></audio>
                 <div class="case-audio-controls">
-                    <button type="button" class="case-audio-btn is-current" data-audio-action="play" aria-label="Play" title="Play">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12 7 4.8Z"/></svg>
-                    </button>
-                    <button type="button" class="case-audio-btn" data-audio-action="pause" aria-label="Pause" title="Pause">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
-                    </button>
+                    <div class="case-audio-play-slot">
+                        <button type="button" class="case-audio-btn is-current" data-audio-action="play" aria-label="Play" title="Play">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12 7 4.8Z"/></svg>
+                        </button>
+                        <button type="button" class="case-audio-btn" data-audio-action="pause" aria-label="Pause" title="Pause">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+                        </button>
+                    </div>
+                    <button type="button" class="share-text-btn" id="shareCurrentBeatBtn" aria-label="Share" title="Share">share</button>
                 </div>
             `;
             caseAudioBar.classList.add("is-visible");
             const audioEl = caseAudioBar.querySelector("audio");
             const playBtn = caseAudioBar.querySelector('[data-audio-action="play"]');
             const pauseBtn = caseAudioBar.querySelector('[data-audio-action="pause"]');
+            const shareBtn = caseAudioBar.querySelector('#shareCurrentBeatBtn');
             activeAudioEl = audioEl;
             audioEl.volume = 0.8;
 
@@ -1587,6 +1821,11 @@ Basement Instagram: la_tana_di_zedjay</div>
             pauseBtn.addEventListener("click", () => {
                 if (activeAudioEl === audioEl) audioEl.pause();
             });
+            shareBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openShareModal();
+            });
+
             const setAudioButtonState = (isPlaying) => {
                 playBtn.classList.toggle("is-current", !isPlaying);
                 pauseBtn.classList.toggle("is-current", isPlaying);
@@ -1611,7 +1850,739 @@ Basement Instagram: la_tana_di_zedjay</div>
                 walkmanUnit.classList.remove("is-playing");
             });
 
-            audioEl.play().catch(() => {});
+            if (shouldAutoplay) {
+                audioEl.play().catch(() => {});
+            }
+        }
+
+        /* =========================================
+           APERTURA AUTOMATICA DA LINK (?c=01&t=03)
+           ========================================= */
+        (function openBeatFromQuery() {
+            const params = new URLSearchParams(window.location.search);
+            const cParam = params.get("c");
+            const tParam = params.get("t");
+            if (!cParam) return;
+
+            const cIndex = CASSETTES.findIndex(c => c.id === cParam || c.id === cParam.padStart(2, "0"));
+            if (cIndex === -1) return;
+
+            const cassette = CASSETTES[cIndex];
+            const spineEl = document.querySelector(`.vertical-spine[data-cassette-index="${cIndex}"]`);
+            if (!spineEl) return;
+
+            document.querySelectorAll(".vertical-spine").forEach(s => s.classList.remove("is-selected"));
+            spineEl.classList.add("is-selected");
+            populateCassette(cIndex, cassette);
+            setOriginFromSpine(spineEl);
+            requestAnimationFrame(() => {
+                openCaseWrapper.classList.add("is-open");
+            });
+
+            const tIndex = tParam ? parseInt(tParam, 10) - 1 : -1;
+            if (tIndex >= 0 && tIndex < cassette.tracks.length) {
+                const trackBtn = jcardTracklist.querySelector(`[data-track-index="${tIndex}"]`);
+                selectTrack(cassette, cassette.tracks[tIndex], trackBtn, tIndex, { autoplay: false, skipScroll: true });
+            }
+        })();
+
+        /* =========================================
+           MODALE SHARE STORY 9:16 + RENDERER ALTA QUALITA
+           ========================================= */
+        const shareModal = document.getElementById("shareModal");
+        const closeShareBtn = document.getElementById("closeShareBtn");
+        const sharePreviewCanvas = document.getElementById("sharePreviewCanvas");
+        const shareTrackInfo = document.getElementById("shareTrackInfo");
+        const exportStoryClipBtn = document.getElementById("exportStoryClipBtn");
+        const downloadStoryClipBtn = document.getElementById("downloadStoryClipBtn");
+        const copyBeatLinkBtn = document.getElementById("copyBeatLinkBtn");
+        const shareStatusText = document.getElementById("shareStatusText");
+
+        let previewRafId = null;
+        let isExportingStory = false;
+        let lastExportedFile = null;
+        let lastExportedUrl = null;
+        let storyAssets = {
+            siteBg: null,
+            cover: null,
+            coverSrc: "",
+            texture: null,
+            wmLogo: null,
+            mainLogo: null
+        };
+
+        function loadImageSafe(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        async function ensureStoryAssets(cassette) {
+            if (!storyAssets.siteBg) storyAssets.siteBg = await loadImageSafe("background.png");
+            const coverSrc = `${cassette.folder}/backgroundfrontcard.png`;
+            if (storyAssets.coverSrc !== coverSrc) {
+                storyAssets.coverSrc = coverSrc;
+                storyAssets.cover = await loadImageSafe(coverSrc);
+            }
+            if (!storyAssets.texture) storyAssets.texture = await loadImageSafe("walkman-texture.png");
+            if (!storyAssets.wmLogo) storyAssets.wmLogo = await loadImageSafe("assets/logowalkman.png");
+            if (!storyAssets.mainLogo) storyAssets.mainLogo = await loadImageSafe("assets/logo.png");
+        }
+
+        function drawCoverImage(ctx, img, w, h) {
+            if (!img) {
+                ctx.fillStyle = "#08080a";
+                ctx.fillRect(0, 0, w, h);
+                return;
+            }
+            const imgRatio = img.width / img.height;
+            const canvasRatio = w / h;
+            let dw, dh, dx, dy;
+            if (imgRatio > canvasRatio) {
+                dh = h;
+                dw = h * imgRatio;
+                dx = (w - dw) / 2;
+                dy = 0;
+            } else {
+                dw = w;
+                dh = w / imgRatio;
+                dx = 0;
+                dy = (h - dh) / 2;
+            }
+            ctx.drawImage(img, dx, dy, dw, dh);
+        }
+
+        function roundRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function drawReel(ctx, cx, cy, radius, angle) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+
+            ctx.fillStyle = "#0d0e10";
+            ctx.beginPath();
+            ctx.arc(0, 0, radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = "#26292e";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(0, 0, radius + 3, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#d6dbe0";
+            ctx.lineWidth = 5;
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.arc(0, 0, radius - 2, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = "#d6dbe0";
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 0.56, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#0d0e10";
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 0.34, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawStoryFrame(ctx, w, h, cassette, track, reelAngle, timeSec) {
+            // 1. Sfondo identico a index.html (background.png nitido + chiaroscuro multistrato)
+            ctx.fillStyle = "#050505";
+            ctx.fillRect(0, 0, w, h);
+            drawCoverImage(ctx, storyAssets.siteBg || storyAssets.cover, w, h);
+
+            // Vignettatura radiale come .bg-chiaroscuro-vignette
+            const rad = ctx.createRadialGradient(w * 0.5, h * 0.46, w * 0.08, w * 0.5, h * 0.46, h * 0.62);
+            rad.addColorStop(0, "rgba(8, 6, 16, 0.05)");
+            rad.addColorStop(0.56, "rgba(5, 5, 5, 0.62)");
+            rad.addColorStop(1, "rgba(0, 0, 0, 0.96)");
+            ctx.fillStyle = rad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Gradiente verticale come .bg-chiaroscuro-vignette
+            const linV = ctx.createLinearGradient(0, 0, 0, h);
+            linV.addColorStop(0, "rgba(0, 0, 0, 0.72)");
+            linV.addColorStop(0.44, "rgba(5, 5, 5, 0.14)");
+            linV.addColorStop(1, "rgba(0, 0, 0, 0.90)");
+            ctx.fillStyle = linV;
+            ctx.fillRect(0, 0, w, h);
+
+            // Gradiente orizzontale come .bg-chiaroscuro-vignette
+            const linH = ctx.createLinearGradient(0, 0, w, 0);
+            linH.addColorStop(0, "rgba(0, 0, 0, 0.78)");
+            linH.addColorStop(0.26, "rgba(5, 5, 5, 0.08)");
+            linH.addColorStop(0.74, "rgba(5, 5, 5, 0.08)");
+            linH.addColorStop(1, "rgba(0, 0, 0, 0.78)");
+            ctx.fillStyle = linH;
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Walkman completo centrato — coordinate identiche a .walkman-stage (310x452)
+            const s = 2.65;
+            ctx.save();
+            ctx.translate(w / 2, h * 0.455);
+            ctx.scale(s, s);
+            ctx.translate(-155, -226);
+
+            // .headphone-band: top:8, width:290, height:360, border:4px solid #8c9298
+            ctx.save();
+            ctx.strokeStyle = "#8c9298";
+            ctx.lineWidth = 4;
+            ctx.shadowColor = "rgba(0,0,0,0.85)";
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = -2;
+            ctx.beginPath();
+            ctx.moveTo(12, 368);
+            ctx.lineTo(12, 155);
+            ctx.arc(155, 155, 143, Math.PI, 0, false);
+            ctx.lineTo(298, 368);
+            ctx.stroke();
+            ctx.restore();
+
+            // .jack-cable: top:28, left:102, width:100, height:75, border:5px solid #141414
+            ctx.save();
+            ctx.strokeStyle = "#141414";
+            ctx.lineWidth = 5;
+            ctx.shadowColor = "rgba(0,0,0,0.85)";
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = 4;
+            ctx.beginPath();
+            ctx.moveTo(104.5, 103);
+            ctx.lineTo(104.5, 78);
+            ctx.arc(152, 78, 47.5, Math.PI, 0, false);
+            ctx.lineTo(199.5, 103);
+            ctx.stroke();
+            ctx.restore();
+
+            // .jack-plug: top:82, left:198, width:13, height:28
+            const plugGrad = ctx.createLinearGradient(198, 82, 211, 82);
+            plugGrad.addColorStop(0, "#0d0d0d");
+            plugGrad.addColorStop(0.5, "#262626");
+            plugGrad.addColorStop(1, "#0d0d0d");
+            ctx.fillStyle = plugGrad;
+            roundRectPath(ctx, 198, 82, 13, 28, 2);
+            ctx.fill();
+
+            // .earpad.left (bottom:42 => top:320, left:4, 56x90, rotate -14deg)
+            ctx.save();
+            ctx.translate(4 + 28, 320 + 45);
+            ctx.rotate(-14 * Math.PI / 180);
+            ctx.shadowColor = "rgba(0,0,0,0.95)";
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 12;
+            const epL = ctx.createRadialGradient(-8, -14, 4, 0, 0, 50);
+            epL.addColorStop(0, "#3d4146");
+            epL.addColorStop(0.7, "#1d2024");
+            epL.addColorStop(1, "#101214");
+            ctx.fillStyle = epL;
+            roundRectPath(ctx, -28, -45, 56, 90, 28);
+            ctx.fill();
+            ctx.restore();
+
+            // .earpad.right (bottom:42 => top:320, right:4 => left:250, 56x90, rotate +14deg)
+            ctx.save();
+            ctx.translate(250 + 28, 320 + 45);
+            ctx.rotate(14 * Math.PI / 180);
+            ctx.shadowColor = "rgba(0,0,0,0.95)";
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 12;
+            const epR = ctx.createRadialGradient(-8, -14, 4, 0, 0, 50);
+            epR.addColorStop(0, "#3d4146");
+            epR.addColorStop(0.7, "#1d2024");
+            epR.addColorStop(1, "#101214");
+            ctx.fillStyle = epR;
+            roundRectPath(ctx, -28, -45, 56, 90, 28);
+            ctx.fill();
+            ctx.restore();
+
+            // .side-buttons (left:42, top:124, gap:10)
+            const sideBtns = [
+                { y: 124, h: 36 },
+                { y: 170, h: 36 },
+                { y: 216, h: 20 },
+                { y: 246, h: 20 }
+            ];
+            sideBtns.forEach(b => {
+                const bg = ctx.createLinearGradient(42, b.y, 54, b.y);
+                bg.addColorStop(0, "#63686e");
+                bg.addColorStop(1, "#9ca2a8");
+                ctx.fillStyle = bg;
+                ctx.strokeStyle = "#2b2e33";
+                ctx.lineWidth = 1;
+                roundRectPath(ctx, 42, b.y, 12, b.h, 3);
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            // .walkman-body (centrato in 310x452 con margin-top:44 => x:55, y:75.5, 200x345)
+            const bx = 55, by = 75.5, bw = 200, bh = 345;
+            ctx.save();
+            ctx.shadowColor = "rgba(0,0,0,0.96)";
+            ctx.shadowBlur = 45;
+            ctx.shadowOffsetY = 22;
+            const bodyGrad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+            bodyGrad.addColorStop(0, "#4b5056");
+            bodyGrad.addColorStop(0.45, "#34383d");
+            bodyGrad.addColorStop(1, "#23262a");
+            ctx.fillStyle = bodyGrad;
+            roundRectPath(ctx, bx, by, bw, bh, 6);
+            ctx.fill();
+            ctx.restore();
+
+            // Clip corpo Walkman
+            ctx.save();
+            roundRectPath(ctx, bx, by, bw, bh, 6);
+            ctx.clip();
+
+            // Texture identica al CSS (.walkman-body::before opacity:0.7, mix-blend-mode:overlay)
+            if (storyAssets.texture) {
+                ctx.save();
+                ctx.globalAlpha = 0.7;
+                ctx.globalCompositeOperation = "overlay";
+                ctx.drawImage(storyAssets.texture, bx, by, bw, bh);
+                ctx.restore();
+            }
+
+            // Bordi luce/ombra del corpo Walkman
+            ctx.strokeStyle = "#7d838a";
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx, by + 1); ctx.lineTo(bx + bw, by + 1); ctx.stroke();
+            ctx.strokeStyle = "#63686e";
+            ctx.beginPath(); ctx.moveTo(bx + 1, by); ctx.lineTo(bx + 1, by + bh); ctx.stroke();
+            ctx.strokeStyle = "#1b1e21";
+            ctx.beginPath(); ctx.moveTo(bx + bw - 1, by); ctx.lineTo(bx + bw - 1, by + bh); ctx.stroke();
+
+            // .wm-base-cap (height:18)
+            const capGrad = ctx.createLinearGradient(0, by + bh - 18, 0, by + bh);
+            capGrad.addColorStop(0, "#141618");
+            capGrad.addColorStop(1, "#090a0b");
+            ctx.fillStyle = capGrad;
+            ctx.fillRect(bx, by + bh - 18, bw, 18);
+            ctx.fillStyle = "#7d838a";
+            ctx.fillRect(bx, by + bh - 19, bw, 2);
+
+            // .wm-top (padding: 10 12 4)
+            ctx.save();
+            ctx.fillStyle = "#ff3b1f";
+            ctx.shadowColor = "#ff3b1f";
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(bx + 15.5, by + 17.5, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.fillStyle = "#c2c7cc";
+            ctx.font = "bold 6.7px 'Courier New', monospace";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText("HIP HOP CULTURE", bx + 23, by + 17.5);
+
+            if (storyAssets.wmLogo) {
+                const maxH = 15;
+                const aspect = storyAssets.wmLogo.width / storyAssets.wmLogo.height;
+                let lw = maxH * aspect;
+                let lh = maxH;
+                if (lw > 95) { lw = 95; lh = lw / aspect; }
+                ctx.drawImage(storyAssets.wmLogo, bx + bw - 12 - lw, by + 17.5 - lh / 2, lw, lh);
+            }
+
+            // .wm-tape-window (126x192 centrata orizzontalmente)
+            const wx = bx + (bw - 126) / 2;
+            const wy = by + 40;
+            ctx.fillStyle = "#090a0c";
+            roundRectPath(ctx, wx, wy, 126, 192, 5);
+            ctx.fill();
+            ctx.strokeStyle = "#1e2124";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // .mini-cassette (112x176 centrata dentro finestra)
+            const cx = wx + 7, cy = wy + 8;
+            const casGrad = ctx.createLinearGradient(cx, cy, cx + 112, cy);
+            casGrad.addColorStop(0, "#1b1d20");
+            casGrad.addColorStop(1, "#141618");
+            ctx.fillStyle = casGrad;
+            roundRectPath(ctx, cx, cy, 112, 176, 4);
+            ctx.fill();
+            ctx.strokeStyle = "#3f4348";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Viti mini-cassetta (::before / ::after)
+            ctx.fillStyle = "#555";
+            [[cx + 9, cy + 7], [cx + 103, cy + 7], [cx + 9, cy + 169], [cx + 103, cy + 169]].forEach(([sx, sy]) => {
+                ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // .mini-head-guard
+            ctx.fillStyle = "#23262a";
+            ctx.strokeStyle = "#444";
+            ctx.lineWidth = 1;
+            roundRectPath(ctx, cx - 4, cy + 32, 5, 112, 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // .mini-label (84x146 centrata dentro mini-cassetta)
+            const lx = cx + 14, ly = cy + 15;
+            ctx.fillStyle = "#ece7dc";
+            roundRectPath(ctx, lx, ly, 84, 146, 3);
+            ctx.fill();
+
+            // .mini-label-stripe (destra, width:12)
+            ctx.fillStyle = cassette.stripeColor || "#e5b812";
+            ctx.fillRect(lx + 72, ly, 12, 146);
+            ctx.fillStyle = "#111";
+            ctx.fillRect(lx + 71, ly, 1, 146);
+
+            // .mini-spools-area (34x106, padding-left:6)
+            const spx = lx + 6, spy = ly + 20;
+            ctx.fillStyle = "#0d0e10";
+            roundRectPath(ctx, spx, spy, 34, 106, 5);
+            ctx.fill();
+            ctx.strokeStyle = "#2b2e33";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // .mini-tape-bridge
+            ctx.fillStyle = "#1c140f";
+            ctx.fillRect(spx + 10, spy + 41, 14, 24);
+            ctx.fillStyle = "#4a2e1b";
+            ctx.fillRect(spx + 15, spy + 41, 3, 24);
+
+            // Bobine rotanti
+            drawReel(ctx, spx + 17, spy + 22, 11.5, reelAngle);
+            drawReel(ctx, spx + 17, spy + 84, 11.5, reelAngle);
+
+            // .mini-label-text (verticale, Caveat 700, #162447)
+            ctx.save();
+            ctx.translate(lx + 54, ly + 73);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillStyle = "#162447";
+            ctx.globalAlpha = 0.92;
+            ctx.font = "700 17px 'Caveat', cursive, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(cassette.handwriting, 0, 0);
+            ctx.restore();
+
+            // Riflesso diagonale vetro (.wm-tape-window::after)
+            ctx.save();
+            roundRectPath(ctx, wx, wy, 126, 192, 5);
+            ctx.clip();
+            const glassGrad = ctx.createLinearGradient(wx, wy, wx + 126, wy + 192);
+            glassGrad.addColorStop(0, "rgba(255,255,255,0.06)");
+            glassGrad.addColorStop(0.45, "rgba(255,255,255,0)");
+            ctx.fillStyle = glassGrad;
+            ctx.fillRect(wx, wy, 126, 192);
+            ctx.restore();
+
+            // .wm-bottom: badge + microfono + LA TANA
+            const botY = by + 258;
+            ctx.fillStyle = "rgba(0,0,0,0.35)";
+            ctx.fillRect(bx + 12, botY, 68, 12);
+            ctx.strokeStyle = "#b8bec4";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(bx + 12, botY, 68, 12);
+            ctx.fillStyle = "#e4e8ec";
+            ctx.font = "bold 6.4px 'Courier New', monospace";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(cassette.title.toUpperCase(), bx + 16, botY + 6.5);
+
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#cfd4d9";
+            ctx.fillText("MIX-MASTER/ZJ", bx + bw - 12, botY + 6.5);
+
+            // Griglia microfono (.wm-mic-dots)
+            ctx.fillStyle = "#141618";
+            for (let gx = bx + 14; gx < bx + 38; gx += 5) {
+                for (let gy = botY + 26; gy < botY + 50; gy += 5) {
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, 1.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // .wm-logo-block
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#cfd4d9";
+            ctx.font = "bold 6.8px 'Courier New', monospace";
+            ctx.fillText("Sampled And Produced In", bx + bw - 12, botY + 33);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 16.5px Arial, Helvetica, sans-serif";
+            ctx.fillText("LA TANA", bx + bw - 12, botY + 48);
+
+            ctx.restore(); // fine clip corpo Walkman
+            ctx.restore(); // fine scala Walkman
+
+            // 3. Titolo beat + Vol. + CTA discreta
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#ffffff";
+            ctx.shadowColor = "rgba(0,0,0,0.9)";
+            ctx.shadowBlur = 16;
+            ctx.font = "bold 46px 'Courier New', monospace";
+            const cleanTitle = (track.title || "").length > 26 ? (track.title.slice(0, 25) + "…") : track.title;
+            ctx.fillText(cleanTitle, w / 2, h * 0.78);
+
+            ctx.font = "bold 28px 'Courier New', monospace";
+            ctx.fillStyle = cassette.stripeColor || "#e5b812";
+            ctx.fillText(`${cassette.handwriting.toUpperCase()}`, w / 2, h * 0.818);
+
+            ctx.shadowBlur = 0;
+
+            if (storyAssets.mainLogo) {
+                const mw = 300;
+                const mh = mw * (storyAssets.mainLogo.height / storyAssets.mainLogo.width);
+                ctx.drawImage(storyAssets.mainLogo, w / 2 - mw / 2, h * 0.855, mw, mh);
+            } else {
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "900 34px 'Courier New', monospace";
+                ctx.fillText("ZEDJAY.COM", w / 2, h * 0.885);
+            }
+
+            // Progress bar 15s sottilissima
+            if (typeof timeSec === "number") {
+                const p = Math.max(0, Math.min(1, timeSec / 15));
+                const barW = 420;
+                const barX = (w - barW) / 2;
+                const barY = h * 0.93;
+                ctx.fillStyle = "rgba(255,255,255,0.22)";
+                ctx.fillRect(barX, barY, barW, 4);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(barX, barY, barW * p, 4);
+            }
+        }
+
+        function startPreviewAnimation() {
+            stopPreviewAnimation();
+            const ctx = sharePreviewCanvas.getContext("2d");
+            const start = performance.now();
+            const loop = (now) => {
+                if (!shareModal.classList.contains("is-open") || !activeCassette || !activeTrack) return;
+                const elapsed = (now - start) / 1000;
+                const angle = (elapsed * Math.PI * 2) / 1.4;
+                drawStoryFrame(ctx, sharePreviewCanvas.width, sharePreviewCanvas.height, activeCassette, activeTrack, angle, elapsed % 15);
+                previewRafId = requestAnimationFrame(loop);
+            };
+            previewRafId = requestAnimationFrame(loop);
+        }
+
+        function stopPreviewAnimation() {
+            if (previewRafId) {
+                cancelAnimationFrame(previewRafId);
+                previewRafId = null;
+            }
+        }
+
+        async function openShareModal() {
+            if (!activeCassette || !activeTrack) return;
+            shareTrackInfo.textContent = `${activeTrack.title} — ${activeCassette.mark}`;
+            shareStatusText.textContent = "";
+            if (lastExportedUrl) { URL.revokeObjectURL(lastExportedUrl); lastExportedUrl = null; }
+            lastExportedFile = null;
+            if (downloadStoryClipBtn) downloadStoryClipBtn.disabled = true;
+            shareModal.classList.add("is-open");
+            await ensureStoryAssets(activeCassette);
+            startPreviewAnimation();
+        }
+
+        function closeShareModal() {
+            if (isExportingStory) return;
+            shareModal.classList.remove("is-open");
+            stopPreviewAnimation();
+        }
+
+        if (closeShareBtn) closeShareBtn.addEventListener("click", closeShareModal);
+        if (shareModal) shareModal.addEventListener("click", (e) => {
+            if (e.target === shareModal) closeShareModal();
+        });
+
+        if (downloadStoryClipBtn) {
+            downloadStoryClipBtn.addEventListener("click", () => {
+                if (!lastExportedFile || !lastExportedUrl) {
+                    shareStatusText.textContent = "Prima premi 'Registra clip 15s' per generare il video.";
+                    return;
+                }
+                const a = document.createElement("a");
+                a.href = lastExportedUrl;
+                a.download = lastExportedFile.fileName;
+                a.rel = "noopener";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                shareStatusText.textContent = `Download avviato: ${lastExportedFile.fileName}`;
+            });
+        }
+
+        if (copyBeatLinkBtn) {
+            copyBeatLinkBtn.addEventListener("click", async () => {
+                if (!activeCassette || activeTrackIndex === null) return;
+                const url = buildBeatShareUrl(activeCassette, activeTrackIndex);
+                try {
+                    await navigator.clipboard.writeText(url);
+                    shareStatusText.textContent = "Link copiato! Incollalo nello sticker Link della Storia Instagram.";
+                } catch (_) {
+                    shareStatusText.textContent = url;
+                }
+            });
+        }
+
+        function pickSupportedVideoMime() {
+            const types = [
+                "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+                "video/mp4",
+                "video/webm;codecs=vp9,opus",
+                "video/webm;codecs=vp8,opus",
+                "video/webm"
+            ];
+            for (const t of types) {
+                if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) return t;
+            }
+            return "";
+        }
+
+        if (exportStoryClipBtn) {
+            exportStoryClipBtn.addEventListener("click", async () => {
+                if (isExportingStory || !activeCassette || !activeTrack) return;
+                if (typeof MediaRecorder === "undefined") {
+                    shareStatusText.textContent = "Il tuo browser non supporta l'esportazione video diretta.";
+                    return;
+                }
+
+                isExportingStory = true;
+                exportStoryClipBtn.disabled = true;
+                copyBeatLinkBtn.disabled = true;
+                stopPreviewAnimation();
+
+                const DURATION_SEC = 15;
+                const startOffset = activeAudioEl && activeAudioEl.currentTime > 0 ? activeAudioEl.currentTime : 0;
+                const audioUrl = `${activeCassette.folder}/${activeTrack.file}`;
+
+                let tempAudio = null;
+                let audioCtx = null;
+
+                try {
+                    shareStatusText.textContent = "Preparazione clip 15s (Walkman + audio)...";
+                    await ensureStoryAssets(activeCassette);
+
+                    tempAudio = new Audio(audioUrl);
+                    tempAudio.crossOrigin = "anonymous";
+                    tempAudio.volume = 1;
+                    await new Promise((res, rej) => {
+                        tempAudio.addEventListener("canplay", res, { once: true });
+                        tempAudio.addEventListener("error", () => rej(new Error("Audio non caricabile")), { once: true });
+                        tempAudio.load();
+                    });
+
+                    if (startOffset > 0 && isFinite(tempAudio.duration) && startOffset < tempAudio.duration - 2) {
+                        tempAudio.currentTime = startOffset;
+                    }
+
+                    const canvasStream = sharePreviewCanvas.captureStream(30);
+                    let combinedStream = canvasStream;
+
+                    try {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioCtx();
+                        const source = audioCtx.createMediaElementSource(tempAudio);
+                        const dest = audioCtx.createMediaStreamDestination();
+                        source.connect(dest);
+                        combinedStream = new MediaStream([
+                            ...canvasStream.getVideoTracks(),
+                            ...dest.stream.getAudioTracks()
+                        ]);
+                    } catch (_) {}
+
+                    const mimeType = pickSupportedVideoMime();
+                    const recorder = new MediaRecorder(combinedStream, mimeType ? { mimeType, videoBitsPerSecond: 6000000 } : { videoBitsPerSecond: 6000000 });
+                    const chunks = [];
+                    recorder.ondataavailable = (e) => {
+                        if (e.data && e.data.size > 0) chunks.push(e.data);
+                    };
+
+                    const ctx = sharePreviewCanvas.getContext("2d");
+                    const recordDone = new Promise((resolve) => { recorder.onstop = resolve; });
+
+                    recorder.start(250);
+                    await tempAudio.play().catch(() => {});
+
+                    const t0 = performance.now();
+                    await new Promise((resolve) => {
+                        const step = (now) => {
+                            const elapsed = (now - t0) / 1000;
+                            const angle = (elapsed * Math.PI * 2) / 1.4;
+                            drawStoryFrame(ctx, sharePreviewCanvas.width, sharePreviewCanvas.height, activeCassette, activeTrack, angle, Math.min(elapsed, DURATION_SEC));
+                            const remain = Math.max(0, Math.ceil(DURATION_SEC - elapsed));
+                            shareStatusText.textContent = `Registrazione Storia in corso... ${remain}s`;
+                            if (elapsed >= DURATION_SEC) {
+                                resolve();
+                            } else {
+                                requestAnimationFrame(step);
+                            }
+                        };
+                        requestAnimationFrame(step);
+                    });
+
+                    tempAudio.pause();
+                    recorder.stop();
+                    await recordDone;
+
+                    const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+                    const blob = new Blob(chunks, { type: mimeType || `video/${ext}` });
+                    const safeName = activeTrack.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "beat";
+                    const fileName = `zedjay-${safeName}-story.${ext}`;
+                    const file = new File([blob], fileName, { type: blob.type });
+                    if (lastExportedUrl) URL.revokeObjectURL(lastExportedUrl);
+                    lastExportedFile = { file, blob, fileName };
+                    lastExportedUrl = URL.createObjectURL(blob);
+                    if (downloadStoryClipBtn) downloadStoryClipBtn.disabled = false;
+
+                    // Copia anche il link del beat per lo sticker Link su Instagram
+                    const beatUrl = buildBeatShareUrl(activeCassette, activeTrackIndex);
+                    try { await navigator.clipboard.writeText(beatUrl); } catch (_) {}
+
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        shareStatusText.textContent = "Clip pronta! Premi Download per salvarla oppure condividila dal menu.";
+                        await navigator.share({
+                            files: [file],
+                            title: activeTrack.title,
+                            text: beatUrl
+                        }).catch(() => {});
+                    } else {
+                        shareStatusText.textContent = "Clip pronta! Premi Download per salvarla sul dispositivo.";
+                    }
+                } catch (err) {
+                    shareStatusText.textContent = "Impossibile registrare l'audio (apri il sito da HTTPS / server locale).";
+                } finally {
+                    if (tempAudio) { tempAudio.pause(); tempAudio.src = ""; }
+                    if (audioCtx) { audioCtx.close().catch(() => {}); }
+                    isExportingStory = false;
+                    exportStoryClipBtn.disabled = false;
+                    copyBeatLinkBtn.disabled = false;
+                    startPreviewAnimation();
+                }
+            });
         }
 
         /* MODALE READ ME */
@@ -1621,7 +2592,12 @@ Basement Instagram: la_tana_di_zedjay</div>
         if (openReadmeBtn) openReadmeBtn.addEventListener('click', e => { e.stopPropagation(); readmeModal.classList.add('is-open'); });
         if (closeReadmeBtn) closeReadmeBtn.addEventListener('click', e => { e.stopPropagation(); readmeModal.classList.remove('is-open'); });
         if (readmeModal) readmeModal.addEventListener('click', e => { if (e.target === readmeModal) readmeModal.classList.remove('is-open'); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape' && readmeModal.classList.contains('is-open')) readmeModal.classList.remove('is-open'); });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                if (readmeModal.classList.contains('is-open')) readmeModal.classList.remove('is-open');
+                if (shareModal.classList.contains('is-open') && !isExportingStory) closeShareModal();
+            }
+        });
 
         /* FULLSCREEN DOPPIO TAP / CLICK */
         function getFullscreenElement() {
@@ -1638,7 +2614,7 @@ Basement Instagram: la_tana_di_zedjay</div>
             }
         }
         function isInteractiveTarget(target) {
-            return Boolean(target.closest('a, button, audio, .vertical-spine, .open-case-wrapper, .readme-modal-card'));
+            return Boolean(target.closest('a, button, audio, .vertical-spine, .open-case-wrapper, .readme-modal-card, .share-modal-card'));
         }
         document.addEventListener('dblclick', e => {
             if (!isInteractiveTarget(e.target)) toggleFullscreenMode();

@@ -685,6 +685,7 @@
             position: relative;
             z-index: 18;
             perspective: 1400px;
+            scroll-margin-top: 24px;
         }
 
         .open-case-wrapper {
@@ -1305,6 +1306,7 @@ Basement Instagram: la_tana_di_zedjay</div>
         ];
 
         const cassetteShelf = document.getElementById("cassetteShelf");
+        const openCaseSlot = document.getElementById("openCaseSlot");
         const openCaseWrapper = document.getElementById("openCaseWrapper");
         const jcardAlbumTitle = document.getElementById("jcardAlbumTitle");
         const jcardTracklist = document.getElementById("jcardTracklist");
@@ -1363,11 +1365,18 @@ Basement Instagram: la_tana_di_zedjay</div>
 
         function setOriginFromSpine(spineEl) {
             const spineRect = spineEl.getBoundingClientRect();
-            const slotRect = document.getElementById("openCaseSlot").getBoundingClientRect();
+            const slotRect = openCaseSlot.getBoundingClientRect();
             const startX = (spineRect.left + spineRect.width / 2) - (slotRect.left + slotRect.width / 2);
             const startY = (spineRect.top + spineRect.height / 2) - (slotRect.top + slotRect.height / 2);
             openCaseWrapper.style.setProperty("--start-x", `${startX}px`);
             openCaseWrapper.style.setProperty("--start-y", `${startY}px`);
+        }
+
+        function scrollToOpenCase() {
+            const target = openCaseSlot || openCaseWrapper;
+            if (target && typeof target.scrollIntoView === "function") {
+                target.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
         }
 
         const CLOSE_DURATION_MS = 650;
@@ -1402,6 +1411,7 @@ Basement Instagram: la_tana_di_zedjay</div>
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
                     openCaseWrapper.classList.add("is-open");
+                    scrollToOpenCase();
                 });
             });
         }

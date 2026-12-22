@@ -2557,25 +2557,49 @@ Basement Instagram: la_tana_di_zedjay</div>
 
             ctx.shadowBlur = 0;
 
-            if (storyAssets.mainLogo) {
-                const mw = 300;
-                const mh = mw * (storyAssets.mainLogo.height / storyAssets.mainLogo.width);
-                ctx.drawImage(storyAssets.mainLogo, w / 2 - mw / 2, h * 0.855, mw, mh);
-            } else {
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "900 34px 'Courier New', monospace";
-                ctx.fillText("ZEDJAY.COM", w / 2, h * 0.885);
-            }
-
+            // Waveform bianca stile Note Vocali Apple (senza sfondo né contorni) che scorre da dx a sx
             if (typeof timeSec === "number") {
-                const p = Math.max(0, Math.min(1, timeSec / 15));
-                const barW = 420;
-                const barX = (w - barW) / 2;
-                const barY = h * 0.93;
-                ctx.fillStyle = "rgba(255,255,255,0.22)";
-                ctx.fillRect(barX, barY, barW, 4);
-                ctx.fillStyle = "#ffffff";
-                ctx.fillRect(barX, barY, barW * p, 4);
+                const waveW = 720;
+                const waveX0 = (w - waveW) / 2;
+                const waveCenterY = h * 0.895;
+                const barCount = 60;
+                const spacing = waveW / barCount;
+                const barWidth = 5;
+                const maxBarH = 112;
+                const minBarH = 10;
+                const scrollSpeed = 8.5; // barre al secondo
+                const tShift = timeSec * scrollSpeed;
+
+                ctx.save();
+                ctx.lineCap = "round";
+                ctx.lineWidth = barWidth;
+
+                for (let i = 0; i < barCount; i++) {
+                    const phase = i + tShift;
+                    const wave1 = Math.abs(Math.sin(phase * 0.58));
+                    const wave2 = Math.abs(Math.sin(phase * 1.43 + 0.7));
+                    const wave3 = Math.abs(Math.sin(phase * 2.71 + 1.9));
+                    const beatPulse = 0.72 + 0.28 * Math.pow(Math.max(0, Math.sin(timeSec * Math.PI * 3.1)), 2);
+
+                    let amp = (wave1 * 0.45 + wave2 * 0.35 + wave3 * 0.20) * beatPulse;
+                    amp = Math.max(0.08, Math.min(1, amp));
+
+                    const barH = minBarH + amp * (maxBarH - minBarH);
+                    const x = waveX0 + i * spacing + spacing / 2;
+                    const yTop = waveCenterY - barH / 2;
+                    const yBot = waveCenterY + barH / 2;
+
+                    // Morbido fade laterale stile iOS Voice Memos
+                    const edgeFade = Math.min(1, i / 5, (barCount - 1 - i) / 5);
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${(0.35 + 0.65 * edgeFade).toFixed(2)})`;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x, yTop);
+                    ctx.lineTo(x, yBot);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
             }
         }
 

@@ -1583,8 +1583,21 @@ Basement Instagram: la_tana_di_zedjay</div>
                 stripeColor: "#3fa7d6",
                 tracks: [
                     { title: "Back To New Orleans", desc: "Un sample anni '70 che si mischia ad una marcia di una drum calda, a metà tra boom bap e G-country bluesy", mark: "HAM-1", file: "beat-01.mp3" },
-                    };
-                })
+                    { title: "---", desc: "---", mark: "---", file: "beat-02.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-03.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-04.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-05.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-06.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-07.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-08.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-09.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-10.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-11.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-12.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-13.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-14.mp3" },
+                    { title: "---", desc: "---", mark: "---", file: "beat-15.mp3" }
+                ]
             }
         ];
 
@@ -2038,12 +2051,10 @@ Basement Instagram: la_tana_di_zedjay</div>
         }
 
         function drawStoryFrame(ctx, w, h, cassette, track, reelAngle, timeSec) {
-            // 1. Sfondo identico a index.html (background.png nitido + chiaroscuro multistrato)
             ctx.fillStyle = "#050505";
             ctx.fillRect(0, 0, w, h);
             drawCoverImage(ctx, storyAssets.siteBg || storyAssets.cover, w, h);
 
-            // Vignettatura radiale come .bg-chiaroscuro-vignette
             const rad = ctx.createRadialGradient(w * 0.5, h * 0.46, w * 0.08, w * 0.5, h * 0.46, h * 0.62);
             rad.addColorStop(0, "rgba(8, 6, 16, 0.05)");
             rad.addColorStop(0.56, "rgba(5, 5, 5, 0.62)");
@@ -2051,7 +2062,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fillStyle = rad;
             ctx.fillRect(0, 0, w, h);
 
-            // Gradiente verticale come .bg-chiaroscuro-vignette
             const linV = ctx.createLinearGradient(0, 0, 0, h);
             linV.addColorStop(0, "rgba(0, 0, 0, 0.72)");
             linV.addColorStop(0.44, "rgba(5, 5, 5, 0.14)");
@@ -2059,7 +2069,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fillStyle = linV;
             ctx.fillRect(0, 0, w, h);
 
-            // Gradiente orizzontale come .bg-chiaroscuro-vignette
             const linH = ctx.createLinearGradient(0, 0, w, 0);
             linH.addColorStop(0, "rgba(0, 0, 0, 0.78)");
             linH.addColorStop(0.26, "rgba(5, 5, 5, 0.08)");
@@ -2068,14 +2077,12 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fillStyle = linH;
             ctx.fillRect(0, 0, w, h);
 
-            // 2. Walkman completo centrato — coordinate identiche a .walkman-stage (310x452)
             const s = 2.65;
             ctx.save();
             ctx.translate(w / 2, h * 0.455);
             ctx.scale(s, s);
             ctx.translate(-155, -226);
 
-            // .headphone-band: top:8, width:290, height:360, border:4px solid #8c9298
             ctx.save();
             ctx.strokeStyle = "#8c9298";
             ctx.lineWidth = 4;
@@ -2090,7 +2097,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.stroke();
             ctx.restore();
 
-            // .jack-cable: top:28, left:102, width:100, height:75, border:5px solid #141414
             ctx.save();
             ctx.strokeStyle = "#141414";
             ctx.lineWidth = 5;
@@ -2105,7 +2111,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.stroke();
             ctx.restore();
 
-            // .jack-plug: top:82, left:198, width:13, height:28
             const plugGrad = ctx.createLinearGradient(198, 82, 211, 82);
             plugGrad.addColorStop(0, "#0d0d0d");
             plugGrad.addColorStop(0.5, "#262626");
@@ -2114,7 +2119,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             roundRectPath(ctx, 198, 82, 13, 28, 2);
             ctx.fill();
 
-            // .earpad.left (bottom:42 => top:320, left:4, 56x90, rotate -14deg)
             ctx.save();
             ctx.translate(4 + 28, 320 + 45);
             ctx.rotate(-14 * Math.PI / 180);
@@ -2130,7 +2134,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fill();
             ctx.restore();
 
-            // .earpad.right (bottom:42 => top:320, right:4 => left:250, 56x90, rotate +14deg)
             ctx.save();
             ctx.translate(250 + 28, 320 + 45);
             ctx.rotate(14 * Math.PI / 180);
@@ -2146,7 +2149,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fill();
             ctx.restore();
 
-            // .side-buttons (left:42, top:124, gap:10)
             const sideBtns = [
                 { y: 124, h: 36 },
                 { y: 170, h: 36 },
@@ -2165,7 +2167,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                 ctx.stroke();
             });
 
-            // .walkman-body (centrato in 310x452 con margin-top:44 => x:55, y:75.5, 200x345)
             const bx = 55, by = 75.5, bw = 200, bh = 345;
             ctx.save();
             ctx.shadowColor = "rgba(0,0,0,0.96)";
@@ -2180,12 +2181,10 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fill();
             ctx.restore();
 
-            // Clip corpo Walkman
             ctx.save();
             roundRectPath(ctx, bx, by, bw, bh, 6);
             ctx.clip();
 
-            // Texture identica al CSS (.walkman-body::before background-size:cover, opacity:0.7, overlay)
             if (storyAssets.texture) {
                 ctx.save();
                 ctx.globalAlpha = 0.7;
@@ -2194,7 +2193,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                 ctx.restore();
             }
 
-            // Bordi luce/ombra del corpo Walkman
             ctx.strokeStyle = "#7d838a";
             ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(bx, by + 1); ctx.lineTo(bx + bw, by + 1); ctx.stroke();
@@ -2203,7 +2201,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.strokeStyle = "#1b1e21";
             ctx.beginPath(); ctx.moveTo(bx + bw - 1, by); ctx.lineTo(bx + bw - 1, by + bh); ctx.stroke();
 
-            // .wm-base-cap (height:18)
             const capGrad = ctx.createLinearGradient(0, by + bh - 18, 0, by + bh);
             capGrad.addColorStop(0, "#141618");
             capGrad.addColorStop(1, "#090a0b");
@@ -2212,7 +2209,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fillStyle = "#7d838a";
             ctx.fillRect(bx, by + bh - 19, bw, 2);
 
-            // .wm-top (padding: 10 12 4)
             ctx.save();
             ctx.fillStyle = "#ff3b1f";
             ctx.shadowColor = "#ff3b1f";
@@ -2237,7 +2233,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                 ctx.drawImage(storyAssets.wmLogo, bx + bw - 12 - lw, by + 17.5 - lh / 2, lw, lh);
             }
 
-            // .wm-tape-window (126x192 centrata orizzontalmente)
             const wx = bx + (bw - 126) / 2;
             const wy = by + 40;
             ctx.fillStyle = "#090a0c";
@@ -2247,7 +2242,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.lineWidth = 3;
             ctx.stroke();
 
-            // .mini-cassette (112x176 centrata dentro finestra)
             const cx = wx + 7, cy = wy + 8;
             const casGrad = ctx.createLinearGradient(cx, cy, cx + 112, cy);
             casGrad.addColorStop(0, "#1b1d20");
@@ -2259,13 +2253,11 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.lineWidth = 1;
             ctx.stroke();
 
-            // Viti mini-cassetta (::before / ::after)
             ctx.fillStyle = "#555";
             [[cx + 9, cy + 7], [cx + 103, cy + 7], [cx + 9, cy + 169], [cx + 103, cy + 169]].forEach(([sx, sy]) => {
                 ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, Math.PI * 2); ctx.fill();
             });
 
-            // .mini-head-guard
             ctx.fillStyle = "#23262a";
             ctx.strokeStyle = "#444";
             ctx.lineWidth = 1;
@@ -2273,19 +2265,16 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fill();
             ctx.stroke();
 
-            // .mini-label (84x146 centrata dentro mini-cassetta)
             const lx = cx + 14, ly = cy + 15;
             ctx.fillStyle = "#ece7dc";
             roundRectPath(ctx, lx, ly, 84, 146, 3);
             ctx.fill();
 
-            // .mini-label-stripe (destra, width:12)
             ctx.fillStyle = cassette.stripeColor || "#e5b812";
             ctx.fillRect(lx + 72, ly, 12, 146);
             ctx.fillStyle = "#111";
             ctx.fillRect(lx + 71, ly, 1, 146);
 
-            // .mini-spools-area (34x106, padding-left:6)
             const spx = lx + 6, spy = ly + 20;
             ctx.fillStyle = "#0d0e10";
             roundRectPath(ctx, spx, spy, 34, 106, 5);
@@ -2294,17 +2283,14 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.lineWidth = 1.5;
             ctx.stroke();
 
-            // .mini-tape-bridge
             ctx.fillStyle = "#1c140f";
             ctx.fillRect(spx + 10, spy + 41, 14, 24);
             ctx.fillStyle = "#4a2e1b";
             ctx.fillRect(spx + 15, spy + 41, 3, 24);
 
-            // Bobine rotanti
             drawReel(ctx, spx + 17, spy + 22, 11.5, reelAngle);
             drawReel(ctx, spx + 17, spy + 84, 11.5, reelAngle);
 
-            // .mini-label-text (verticale, Caveat 700, #162447)
             ctx.save();
             ctx.translate(lx + 54, ly + 73);
             ctx.rotate(-Math.PI / 2);
@@ -2316,7 +2302,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fillText(cassette.handwriting, 0, 0);
             ctx.restore();
 
-            // Riflesso diagonale vetro (.wm-tape-window::after)
             ctx.save();
             roundRectPath(ctx, wx, wy, 126, 192, 5);
             ctx.clip();
@@ -2327,7 +2312,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fillRect(wx, wy, 126, 192);
             ctx.restore();
 
-            // .wm-bottom: badge + microfono + LA TANA
             const botY = by + 258;
             ctx.fillStyle = "rgba(0,0,0,0.35)";
             ctx.fillRect(bx + 12, botY, 68, 12);
@@ -2344,7 +2328,6 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.fillStyle = "#cfd4d9";
             ctx.fillText("MIX-MASTER/ZJ", bx + bw - 12, botY + 6.5);
 
-            // Griglia microfono (.wm-mic-dots)
             ctx.fillStyle = "#141618";
             for (let gx = bx + 14; gx < bx + 38; gx += 5) {
                 for (let gy = botY + 26; gy < botY + 50; gy += 5) {
@@ -2354,7 +2337,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                 }
             }
 
-            // .wm-logo-block
             ctx.textAlign = "right";
             ctx.fillStyle = "#cfd4d9";
             ctx.font = "bold 6.8px 'Courier New', monospace";
@@ -2363,10 +2345,9 @@ Basement Instagram: la_tana_di_zedjay</div>
             ctx.font = "900 16.5px Arial, Helvetica, sans-serif";
             ctx.fillText("LA TANA", bx + bw - 12, botY + 48);
 
-            ctx.restore(); // fine clip corpo Walkman
-            ctx.restore(); // fine scala Walkman
+            ctx.restore();
+            ctx.restore();
 
-            // 3. Titolo beat + Vol. + CTA discreta
             ctx.textAlign = "center";
             ctx.fillStyle = "#ffffff";
             ctx.shadowColor = "rgba(0,0,0,0.9)";
@@ -2391,7 +2372,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                 ctx.fillText("ZEDJAY.COM", w / 2, h * 0.885);
             }
 
-            // Progress bar 15s sottilissima
             if (typeof timeSec === "number") {
                 const p = Math.max(0, Math.min(1, timeSec / 15));
                 const barW = 420;
@@ -2612,7 +2592,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                     if (downloadStoryClipBtn) downloadStoryClipBtn.disabled = false;
                     triggerReliableDownload(lastExportedFile, lastExportedUrl);
 
-                    // Copia anche il link del beat per lo sticker Link su Instagram
                     const beatUrl = buildBeatShareUrl(activeCassette, activeTrackIndex);
                     try { await navigator.clipboard.writeText(beatUrl); } catch (_) {}
 

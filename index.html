@@ -864,10 +864,10 @@
         }
 
         /* =========================================
-           PLAYER MINIMALE + PULSANTE AUTO-SHUFFLE / SHARE
+           PLAYER MINIMALE + PULSANTE AUTO-SHUFFLE / BLUETOOTH / SHARE
            ========================================= */
         .case-audio-bar {
-            width: 240px;
+            width: 268px;
             max-width: 100%;
             max-height: 0;
             margin-top: 2px;
@@ -1029,7 +1029,7 @@
 
         @media (max-width: 820px) {
             .case-audio-bar {
-                width: calc(240px * 0.88);
+                width: calc(268px * 0.88);
                 max-width: 100%;
             }
         }
@@ -1692,6 +1692,7 @@ Basement Instagram: la_tana_di_zedjay</div>
         let activeAudioEl = null;
 
         let autoShuffleEnabled = false;
+        let bluetoothEnabled = false;
         let shuffleQueue = [];
         let shufflePointer = 0;
 
@@ -1945,6 +1946,11 @@ Basement Instagram: la_tana_di_zedjay</div>
                 autoShuffleBtn.classList.toggle("is-active", autoShuffleEnabled);
                 autoShuffleBtn.setAttribute("aria-pressed", autoShuffleEnabled ? "true" : "false");
             }
+            const btBtn = caseAudioBar.querySelector('#bluetoothAudioBtn');
+            if (btBtn) {
+                btBtn.classList.toggle("is-active", bluetoothEnabled);
+                btBtn.setAttribute("aria-pressed", bluetoothEnabled ? "true" : "false");
+            }
         }
 
         function selectTrack(cassette, track, btnElement, trackIndex, opts = {}) {
@@ -1987,6 +1993,11 @@ Basement Instagram: la_tana_di_zedjay</div>
                             <path d="M4 4l5 5"/>
                         </svg>
                     </button>
+                    <button type="button" class="case-audio-mode-btn" id="bluetoothAudioBtn" aria-label="Bluetooth" title="Bluetooth" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m6.5 6.5 11 11L12 23V1l5.5 5.5-11 11"/>
+                        </svg>
+                    </button>
                     <button type="button" class="share-text-btn" id="shareCurrentBeatBtn" aria-label="Share" title="Share">share</button>
                 </div>
             `;
@@ -1997,6 +2008,7 @@ Basement Instagram: la_tana_di_zedjay</div>
             const playBtn = caseAudioBar.querySelector('[data-audio-action="play"]');
             const pauseBtn = caseAudioBar.querySelector('[data-audio-action="pause"]');
             const autoShuffleBtn = caseAudioBar.querySelector('[data-audio-mode="autoshuffle"]');
+            const bluetoothBtn = caseAudioBar.querySelector('#bluetoothAudioBtn');
             const shareBtn = caseAudioBar.querySelector('#shareCurrentBeatBtn');
             activeAudioEl = audioEl;
             audioEl.volume = 0.8;
@@ -2011,6 +2023,20 @@ Basement Instagram: la_tana_di_zedjay</div>
                 autoShuffleEnabled = !autoShuffleEnabled;
                 if (autoShuffleEnabled) {
                     buildShuffleQueue(`${activeCassetteIndex}-${activeTrackIndex}`);
+                }
+                syncModeButtons();
+            });
+            bluetoothBtn.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                if (navigator.bluetooth && typeof navigator.bluetooth.requestDevice === "function") {
+                    try {
+                        await navigator.bluetooth.requestDevice({ acceptAllDevices: true });
+                        bluetoothEnabled = true;
+                    } catch (_) {
+                        bluetoothEnabled = !bluetoothEnabled;
+                    }
+                } else {
+                    bluetoothEnabled = !bluetoothEnabled;
                 }
                 syncModeButtons();
             });
@@ -2534,7 +2560,6 @@ Basement Instagram: la_tana_di_zedjay</div>
 
             ctx.shadowBlur = 0;
 
-            // Waveform bianca stile Note Vocali Apple (senza sfondo né contorni) che scorre da dx a sx
             if (typeof timeSec === "number") {
                 const waveW = 720;
                 const waveX0 = (w - waveW) / 2;
@@ -2544,7 +2569,7 @@ Basement Instagram: la_tana_di_zedjay</div>
                 const barWidth = 5;
                 const maxBarH = 112;
                 const minBarH = 10;
-                const scrollSpeed = 8.5; // barre al secondo
+                const scrollSpeed = 8.5;
                 const tShift = timeSec * scrollSpeed;
 
                 ctx.save();
@@ -2566,7 +2591,6 @@ Basement Instagram: la_tana_di_zedjay</div>
                     const yTop = waveCenterY - barH / 2;
                     const yBot = waveCenterY + barH / 2;
 
-                    // Morbido fade laterale stile iOS Voice Memos
                     const edgeFade = Math.min(1, i / 5, (barCount - 1 - i) / 5);
                     ctx.strokeStyle = `rgba(255, 255, 255, ${(0.35 + 0.65 * edgeFade).toFixed(2)})`;
 
